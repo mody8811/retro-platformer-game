@@ -1,0 +1,6 @@
+﻿{
+  "name": "retro-platformer-game",
+  "description": "Retro 8-bit platformer game with character select and stages",
+  "private": false,
+  "auto_init": false
+}

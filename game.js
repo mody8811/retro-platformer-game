@@ -2555,6 +2555,35 @@
     }
   }
 
+  /* ---------------- Tilt prompt (mobile portrait) ---------------- */
+  const tiltPromptEl = document.getElementById('tilt-prompt');
+  const btnTiltOk = document.getElementById('btn-tilt-ok');
+
+  function isPortrait() {
+    return window.innerHeight > window.innerWidth;
+  }
+
+  function isMobile() {
+    return isTouchDevice || window.innerWidth <= 760;
+  }
+
+  function updateTiltPrompt() {
+    if (!tiltPromptEl || !btnTiltOk) return;
+    const show = isMobile() && isPortrait() && gameState === 'SELECT';
+    tiltPromptEl.classList.toggle('visible', show);
+  }
+
+  if (btnTiltOk) {
+    btnTiltOk.addEventListener('click', () => {
+      if (tiltPromptEl) tiltPromptEl.classList.remove('visible');
+    });
+  }
+
+  window.addEventListener('resize', updateTiltPrompt);
+  window.addEventListener('orientationchange', () => {
+    setTimeout(updateTiltPrompt, 150);
+  });
+
   /* ---------------- UI wiring ---------------- */
   document.querySelectorAll('.char-card').forEach(card => {
     const startThis = () => {
@@ -2590,4 +2619,5 @@
   requestAnimationFrame(previewLoop);
   updateTouchUI();
   computeView();
+  updateTiltPrompt();
 })();
