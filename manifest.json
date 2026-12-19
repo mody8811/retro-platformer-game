@@ -1,0 +1,12 @@
+{
+  "name": "Retro Platformer - Jana, Rayan & Elyas",
+  "short_name": "Retro Platformer",
+  "description": "A 10-stage retro platformer starring Jana, Rayan and Elyas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0d0b1f",
+  "theme_color": "#0d0b1f",
+  "icons": []
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0b1f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Retro Platformer - Jana, Rayan & Elyas</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+
+    <!-- ============ CHARACTER SELECT ============ -->
+    <div id="char-select" class="screen active">
+      <div class="select-scroll">
+        <h1 class="title">RETRO PLATFORMER</h1>
+        <p class="subtitle">Choose your hero to start a 10-stage adventure!</p>
+
+        <div class="char-grid">
+          <div class="char-card" data-char="jana">
+            <div class="char-preview">
+              <canvas id="preview-jana" width="256" height="110"></canvas>
+            </div>
+            <h3>Jana</h3>
+            <p class="char-age">Age 12</p>
+            <p class="char-desc">Speedy dash, blue hoodie</p>
+            <ul class="char-stats">
+              <li><strong>Speed:</strong> Fast run</li>
+              <li><strong>Jump:</strong> Normal</li>
+              <li><strong>Shift:</strong> Dash</li>
+            </ul>
+            <button class="select-btn" type="button">Select Jana</button>
+          </div>
+
+          <div class="char-card" data-char="rayan">
+            <div class="char-preview">
+              <canvas id="preview-rayan" width="256" height="110"></canvas>
+            </div>
+            <h3>Rayan</h3>
+            <p class="char-age">Age 10</p>
+            <p class="char-desc">Camo jacket & cap</p>
+            <ul class="char-stats">
+              <li><strong>Speed:</strong> Normal</li>
+              <li><strong>Jump:</strong> Extra high</li>
+              <li><strong>Style:</strong> Big leaps</li>
+            </ul>
+            <button class="select-btn" type="button">Select Rayan</button>
+          </div>
+
+          <div class="char-card" data-char="elyas">
+            <div class="char-preview">
+              <canvas id="preview-elyas" width="256" height="110"></canvas>
+            </div>
+            <h3>Elyas</h3>
+            <p class="char-age">2 Months</p>
+            <p class="char-desc">Hover baby on a floating saucer</p>
+            <ul class="char-stats">
+              <li><strong>Move:</strong> Gentle float</li>
+              <li><strong>Ability:</strong> Hover / double jump</li>
+              <li><strong>Style:</strong> Rocket boost!</li>
+            </ul>
+            <button class="select-btn" type="button">Select Elyas</button>
+          </div>
+        </div>
+
+        <div class="stage-preview-list" id="stage-preview-list"></div>
+
+        <div class="controls-hint">
+          <p><strong>Controls:</strong> Arrows / WASD to move &nbsp;|&nbsp; Space or Up to jump &nbsp;|&nbsp; Shift to dash (Jana)</p>
+          <p>On touch screens, use the on-screen arrows and JUMP / BOOST button.</p>
+          <p>Collect coins, bump <strong>?</strong> blocks, bounce on springs, stomp enemies, ride moving platforms, dodge spikes and lava, and reach the castle in all 10 stages!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GAME (fullscreen) ============ -->
+    <div id="game-screen" class="screen">
+      <div id="game-view">
+        <canvas id="game-canvas" width="800" height="480"></canvas>
+
+        <!-- Floating HUD -->
+        <div class="hud hud-left">
+          <div class="hud-pill">
+            <span class="hud-label">STAGE</span>
+            <span id="hud-stage" class="hud-value">1-1</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">LIVES</span>
+            <span id="hud-lives" class="hud-value">♥♥♥</span>
+          </div>
+        </div>
+        <div class="hud hud-right">
+          <div class="hud-pill">
+            <span class="hud-label">COINS</span>
+            <span id="hud-coins" class="hud-value">0</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+        </div>
+
+        <!-- Tiny character badge -->
+        <div id="hud-char-badge" class="hud-char-badge">
+          <span id="hud-char" class="hud-char-name">Jana</span>
+        </div>
+
+        <div id="stage-banner" class="stage-banner" aria-live="polite"></div>
+
+        <div id="stage-clear" class="stage-clear" aria-live="assertive">
+          <div class="stage-clear-title">STAGE CLEAR!</div>
+          <div id="stage-clear-sub" class="stage-clear-sub"></div>
+        </div>
+      </div>
+
+      <!-- On-screen touch controls -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-group touch-left">
+          <button id="btn-touch-left" class="touch-btn" type="button" aria-label="Move left">◀</button>
+          <button id="btn-touch-right" class="touch-btn" type="button" aria-label="Move right">▶</button>
+        </div>
+        <div class="touch-group touch-right">
+          <button id="btn-touch-jump" class="touch-btn jump" type="button" aria-label="Jump or boost">
+            <span class="jump-main">JUMP</span>
+            <span class="jump-sub">BOOST</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ WIN ============ -->
+    <div id="win-screen" class="screen">
+      <div class="win-scroll">
+        <h1 class="title big-win">YOU WIN!</h1>
+        <p class="win-sub">All 10 stages cleared!</p>
+        <p class="win-stats">Coins collected: <span id="win-coins">0</span></p>
+        <p class="win-stats">Final score: <span id="win-score">0</span></p>
+
+        <div class="replay-stages">
+          <p class="replay-label">REPLAY ANY STAGE</p>
+          <div class="button-group replay-buttons" id="replay-buttons"></div>
+        </div>
+
+        <div class="button-group">
+          <button id="btn-play-again-win" class="btn" type="button">Play Again</button>
+          <button id="btn-back-win" class="btn" type="button">Back to Character Select</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GAME OVER ============ -->
+    <div id="gameover-screen" class="screen">
+      <div class="win-scroll">
+        <h1 class="title big-lose">GAME OVER</h1>
+        <p class="lose-stats">Stage reached: <span id="gameover-stage">1-1</span></p>
+        <p class="lose-stats">Coins collected: <span id="gameover-coins">0</span></p>
+        <p class="lose-stats">Final score: <span id="gameover-score">0</span></p>
+        <div class="button-group">
+          <button id="btn-play-again-lose" class="btn" type="button">Play Again</button>
+          <button id="btn-back-lose" class="btn" type="button">Back to Character Select</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="stages.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
